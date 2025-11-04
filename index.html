@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday [Her Name]!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ff69b4, #ffd700);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+        .photo {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .countdown {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: red;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy Birthday, [Her Name]! 🎉</h1>
+    <div class="message">
+        <p>You are the light of my life. Here's to another amazing year together!</p>
+        <p>I love you more than words can say. Click below for a surprise!</p>
+        <button onclick="showSurprise()">Reveal Surprise</button>
+        <p id="surprise" style="display: none;">Your surprise: A weekend getaway just for us! 💕</p>
+    </div>
+    <img src="https://via.placeholder.com/300x200?text=Your+Photo+Here" alt="Birthday Photo" class="photo"> <!-- Replace with your photo URL -->
+    <div class="countdown" id="countdown">Counting down to your next birthday...</div>
+
+    <script>
+        // Simple countdown to next birthday (adjust date)
+        const birthday = new Date('2024-12-25'); // Replace with her actual birthday
+        const now = new Date();
+        const diff = birthday - now;
+        const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('countdown').innerText = days > 0 ? `${days} days until your next birthday!` : 'Happy Birthday today!';
+
+        // Confetti effect
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }
+        setInterval(createConfetti, 200);
+
+        // Surprise reveal
+        function showSurprise() {
+            document.getElementById('surprise').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
